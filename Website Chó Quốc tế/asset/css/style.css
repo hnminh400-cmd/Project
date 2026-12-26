@@ -1,0 +1,131 @@
+/* ==========================================================================
+   DogHub Design System Stylesheet
+   Project: Tư Vấn Chọn Chó Cưng (DogHub)
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --dh-brand-navy: #12284B;
+  --dh-brand-amber: #EE8E33;
+  --dh-brand-peach: #FFEDE3;
+  --dh-success: #1E7E48;
+
+  /* Light Surface & Text Tokens */
+  --dh-primary: #001331;
+  --dh-on-primary: #FFFFFF;
+  --dh-secondary: #904D00;
+  --dh-secondary-container: #FF9B40;
+  --dh-surface: #FBF9FC;
+  --dh-surface-lowest: #FFFFFF;
+  --dh-surface-low: #F5F3F6;
+  --dh-surface-container: #EFEDF1;
+  --dh-on-surface: #1B1B1E;
+  --dh-on-surface-variant: #44474E;
+  --dh-outline-variant: #C4C6CF;
+  --dh-error-container: #FFDAD6;
+  --dh-on-error-container: #93000A;
+
+  /* Radii & Motion */
+  --dh-radius-sm: 6px;
+  --dh-radius-md: 12px;
+  --dh-radius-lg: 16px;
+  --dh-radius-xl: 20px;
+  --dh-motion-state: 120ms ease-out;
+  --dh-motion-enter: 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Commissioner", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--dh-surface);
+  color: var(--dh-on-surface);
+}
+
+body {
+  margin: 0;
+  background-color: var(--dh-surface);
+  color: var(--dh-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Material Symbols alignment & anti-FOUT sizing */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  user-select: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Soft navy-tinted elevation for floating menus & custom pickers */
+.shadow-elevation-3 {
+  box-shadow:
+    0 12px 32px -8px rgba(18, 40, 75, 0.16),
+    0 4px 12px -2px rgba(18, 40, 75, 0.08);
+}
+
+/* Surface entrance animation for dropdowns, result cards, and chat bubbles */
+@keyframes dhSurfaceFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dh-animate-enter {
+  animation: dhSurfaceFadeIn var(--dh-motion-enter) both;
+}
+
+/* Custom subtle scrollbar for chat message list */
+#chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+#chat-messages::-webkit-scrollbar-track {
+  background: var(--dh-surface-low);
+  border-radius: 9999px;
+}
+
+#chat-messages::-webkit-scrollbar-thumb {
+  background: var(--dh-outline-variant);
+  border-radius: 9999px;
+}
+
+#chat-messages::-webkit-scrollbar-thumb:hover {
+  background: var(--dh-brand-amber);
+}
+
+/* Interactive card hover polish */
+[data-component-id="card-action"] {
+  transition:
+    border-color var(--dh-motion-state),
+    background-color var(--dh-motion-state),
+    box-shadow var(--dh-motion-state);
+}
+
+[data-component-id="card-action"]:hover {
+  box-shadow: 0 8px 24px -10px rgba(18, 40, 75, 0.14);
+}
+
+/* Quiz option highlight when checked */
+.quiz-option:has(input:checked) {
+  border-color: var(--dh-brand-amber);
+  background-color: var(--dh-brand-peach);
+}

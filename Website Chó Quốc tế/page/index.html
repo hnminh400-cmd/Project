@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DogHub — Chọn Giống Chó &amp; Tư Vấn Chăm Sóc</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'brand-navy': '#12284B',
+            'brand-amber': '#EE8E33',
+            'brand-peach': '#FFEDE3',
+            'success': '#1E7E48',
+            'on-success': '#FFFFFF',
+            'light-primary': '#001331',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#12284B',
+            'light-on-primary-container': '#7C90B9',
+            'light-secondary': '#904D00',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#FF9B40',
+            'light-on-secondary-container': '#6C3800',
+            'light-tertiary': '#230F00',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#402100',
+            'light-on-tertiary-container': '#B6865A',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#FBF9FC',
+            'light-on-background': '#1B1B1E',
+            'light-surface': '#FBF9FC',
+            'light-surface-dim': '#DBD9DD',
+            'light-surface-bright': '#FBF9FC',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F5F3F6',
+            'light-surface-container': '#EFEDF1',
+            'light-surface-container-high': '#E9E7EB',
+            'light-surface-container-highest': '#E3E2E5',
+            'light-on-surface': '#1B1B1E',
+            'light-surface-variant': '#E1E2EB',
+            'light-on-surface-variant': '#44474E',
+            'light-outline': '#75777F',
+            'light-outline-variant': '#C4C6CF',
+            'light-inverse-surface': '#303033',
+            'light-inverse-on-surface': '#F2F0F4',
+            'light-inverse-primary': '#B3C7F2',
+            'light-shadow': '#000000',
+            'light-scrim': '#000000',
+            'dark-primary': '#B3C7F2',
+            'dark-on-primary': '#1B3053',
+            'dark-primary-container': '#12284B',
+            'dark-on-primary-container': '#7C90B9',
+            'dark-secondary': '#FFB77D',
+            'dark-on-secondary': '#4D2600',
+            'dark-secondary-container': '#D57A1F',
+            'dark-on-secondary-container': '#170800',
+            'dark-tertiary': '#F2BC8B',
+            'dark-on-tertiary': '#492904',
+            'dark-tertiary-container': '#402100',
+            'dark-on-tertiary-container': '#B6865A',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#121316',
+            'dark-on-background': '#E3E2E5',
+            'dark-surface': '#121316',
+            'dark-surface-dim': '#121316',
+            'dark-surface-bright': '#38393C',
+            'dark-surface-container-lowest': '#0D0E11',
+            'dark-surface-container-low': '#1B1B1E',
+            'dark-surface-container': '#1F1F22',
+            'dark-surface-container-high': '#292A2D',
+            'dark-surface-container-highest': '#343537',
+            'dark-on-surface': '#E3E2E5',
+            'dark-surface-variant': '#44474E',
+            'dark-on-surface-variant': '#C4C6CF',
+            'dark-outline': '#8E9099',
+            'dark-outline-variant': '#44474E',
+            'dark-inverse-surface': '#E3E2E5',
+            'dark-inverse-on-surface': '#303033',
+            'dark-inverse-primary': '#4B5E85',
+            'dark-shadow': '#000000',
+            'dark-scrim': '#000000',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Nunito"', 'sans-serif'],
+            'headline': ['"Nunito"', 'sans-serif'],
+            'title': ['"Commissioner"', 'sans-serif'],
+            'body': ['"Commissioner"', 'sans-serif'],
+            'label': ['"Commissioner"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+            'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '800' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '800' }],
+            'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+            'surface-exit': '160ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Nunito:wght@700;800&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../asset/css/style.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Shell with DogHub Logo & Icon Menu -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <button id="brand-home-btn" type="button" class="flex items-center gap-gutter-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-amber rounded-md p-1">
+          <img src="../asset/image/logo-doghub.png" alt="Logo DogHub" class="h-10 sm:h-12 w-auto object-contain rounded-sm">
+          <div class="hidden sm:flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-brand-navy leading-tight">DogHub</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Dogs. People. Everywhere.</span>
+          </div>
+        </button>
+
+        <!-- Right Controls: Active Section Pill + Icon Menu -->
+        <div class="flex items-center gap-gutter-sm relative">
+          <span id="active-page-pill" data-design-text-token="label-md" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-brand-peach text-brand-navy font-label text-label-md">
+            <span class="material-symbols-outlined text-body-lg text-light-secondary" aria-hidden="true">pets</span>
+            <span id="active-page-label">Trang chính</span>
+          </span>
+
+          <!-- Icon Menu Trigger -->
+          <button id="icon-menu-trigger" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="icon-menu-panel" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-amber">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+          </button>
+
+          <!-- Icon Menu Dropdown Panel -->
+          <nav id="icon-menu-panel" aria-label="Menu chính DogHub" hidden class="absolute right-0 top-14 w-72 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm z-40 shadow-elevation-3 dh-animate-enter">
+            <div class="px-gutter-sm py-gutter-xs border-b border-light-outline-variant mb-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Điều hướng DogHub</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <button id="menu-nav-home" type="button" data-nav-target="home" class="w-full flex items-center gap-gutter-sm px-gutter-md py-3 rounded-lg bg-brand-peach text-brand-navy text-left transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container">
+                <span class="material-symbols-outlined text-title-lg text-brand-navy" aria-hidden="true">home</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Trang chính</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Chọn giống &amp; điền tiêu chí</span>
+                </div>
+              </button>
+
+              <button id="menu-nav-quiz" type="button" data-nav-target="quiz" class="w-full flex items-center gap-gutter-sm px-gutter-md py-3 rounded-lg bg-light-surface-container-lowest text-light-on-surface text-left transition-colors duration-state-change ease-state-change hover:bg-brand-peach">
+                <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">quiz</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Bảng câu hỏi tư vấn</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Trắc nghiệm tiêu chí chọn chó</span>
+                </div>
+              </button>
+
+              <a id="menu-nav-results" href="./ket-qua.html" class="w-full flex items-center gap-gutter-sm px-gutter-md py-3 rounded-lg bg-light-surface-container-lowest text-light-on-surface text-left transition-colors duration-state-change ease-state-change hover:bg-brand-peach">
+                <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">auto_awesome</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Kết quả tư vấn</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Gợi ý giống &amp; kế hoạch chăm</span>
+                </div>
+              </a>
+
+              <button id="menu-nav-chat" type="button" data-nav-target="chat" class="w-full flex items-center gap-gutter-sm px-gutter-md py-3 rounded-lg bg-light-surface-container-lowest text-light-on-surface text-left transition-colors duration-state-change ease-state-change hover:bg-brand-peach">
+                <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">chat_bubble</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Chat box tư vấn</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Chăm sóc &amp; chọn giống chó</span>
+                </div>
+              </button>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg sm:py-gutter-xl">
+
+      <!-- VIEW 1: TRANG CHÍNH (Breed Selection & Interactive Criteria) -->
+      <section id="view-home" class="flex flex-col gap-gutter-lg sm:gap-gutter-xl">
+
+        <!-- Hero Intro -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-lg sm:p-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-brand-navy text-balance">
+              Tìm giống chó phù hợp nhất với nhịp sống của bạn
+            </h1>
+            <p data-design-text-token="body-lg" class="text-body-md sm:text-body-lg text-light-on-surface-variant text-pretty">
+              Điền thông tin vùng miền, kinh phí, không gian sống và các tiêu chí ưu tiên để lọc nhanh những người bạn bốn chân lý tưởng.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-gutter-sm">
+            <button id="open-quiz-from-hero" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-amber">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">quiz</span>
+              <span data-design-text-token="label-lg">Bảng câu hỏi tư vấn</span>
+            </button>
+            <button id="open-chat-from-hero" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-amber">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat_bubble</span>
+              <span data-design-text-token="label-lg">Mở Chat box tư vấn</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Criteria Panel -->
+        <section aria-labelledby="criteria-heading" class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 id="criteria-heading" data-design-text-token="headline-md" class="font-headline text-headline-sm sm:text-headline-md text-brand-navy">
+                Thông tin &amp; Tiêu chí chọn giống
+              </h2>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+                Chọn hoặc nhập thông tin bên dưới, danh sách giống chó sẽ tự động cập nhật theo mức độ phù hợp.
+              </p>
+            </div>
+            <button id="reset-filters-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-brand-peach text-brand-navy border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-md">Đặt lại bộ lọc</span>
+            </button>
+          </div>
+
+          <!-- 4 Interactive Fields: Vùng miền, Kinh phí, Không gian sống, Tìm kiếm -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <!-- Vùng miền -->
+            <div class="relative flex flex-col gap-gutter-xs" data-picker-root="region">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-brand-navy flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-lg text-light-secondary" aria-hidden="true">location_on</span>
+                Vùng miền
+              </span>
+              <input type="hidden" id="filter-region" value="all">
+              <button type="button" id="picker-trigger-region" aria-expanded="false" aria-haspopup="listbox" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface flex items-center justify-between gap-gutter-xs hover:border-brand-amber focus:border-brand-navy focus:ring-2 focus:ring-brand-amber transition-colors duration-state-change ease-state-change">
+                <span id="picker-label-region" class="truncate text-left">Tất cả vùng miền</span>
+                <span class="material-symbols-outlined text-body-lg text-brand-navy shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="picker-panel-region" hidden role="listbox" aria-label="Chọn vùng miền" class="absolute left-0 right-0 top-full mt-2 z-40 rounded-xl bg-light-surface-container-lowest border border-brand-amber shadow-elevation-3 p-gutter-sm flex flex-col gap-gutter-xs min-w-[260px] dh-animate-enter">
+                <div class="flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-lg bg-brand-peach text-brand-navy font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">pets</span>
+                  <span>Chọn vùng khí hậu nuôi cún</span>
+                </div>
+                <button type="button" role="option" data-picker-key="region" data-picker-value="all" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-brand-amber bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-light-surface-container-lowest text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">public</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">Tất cả vùng miền</span>
+                      <span class="text-body-sm text-light-on-surface-variant">Hiển thị đầy đủ 3 miền</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+                </button>
+                <button type="button" role="option" data-picker-key="region" data-picker-value="bac" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-transparent hover:bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-brand-peach text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">ac_unit</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">Miền Bắc</span>
+                      <span class="text-body-sm text-light-on-surface-variant">4 mùa rõ rệt, có mùa lạnh</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0 hidden" aria-hidden="true">check_circle</span>
+                </button>
+                <button type="button" role="option" data-picker-key="region" data-picker-value="trung" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-transparent hover:bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-brand-peach text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">wb_sunny</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">Miền Trung</span>
+                      <span class="text-body-sm text-light-on-surface-variant">Nắng ấm, gió biển</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0 hidden" aria-hidden="true">check_circle</span>
+                </button>
+                <button type="button" role="option" data-picker-key="region" data-picker-value="nam" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-transparent hover:bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-brand-peach text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">thermostat</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">Miền Nam</span>
+                      <span class="text-body-sm text-light-on-surface-variant">Nhiệt đới ấm quanh năm</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0 hidden" aria-hidden="true">check_circle</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kinh phí -->
+            <div class="relative flex flex-col gap-gutter-xs" data-picker-root="budget">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-brand-navy flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-lg text-light-secondary" aria-hidden="true">payments</span>
+                Kinh phí dự kiến
+              </span>
+              <input type="hidden" id="filter-budget" value="all">
+              <button type="button" id="picker-trigger-budget" aria-expanded="false" aria-haspopup="listbox" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface flex items-center justify-between gap-gutter-xs hover:border-brand-amber focus:border-brand-navy focus:ring-2 focus:ring-brand-amber transition-colors duration-state-change ease-state-change">
+                <span id="picker-label-budget" class="truncate text-left">Mọi mức kinh phí</span>
+                <span class="material-symbols-outlined text-body-lg text-brand-navy shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="picker-panel-budget" hidden role="listbox" aria-label="Chọn kinh phí dự kiến" class="absolute left-0 right-0 top-full mt-2 z-40 rounded-xl bg-light-surface-container-lowest border border-brand-amber shadow-elevation-3 p-gutter-sm flex flex-col gap-gutter-xs min-w-[260px] dh-animate-enter">
+                <div class="flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-lg bg-brand-peach text-brand-navy font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">payments</span>
+                  <span>Chọn mức ngân sách đón cún</span>
+                </div>
+                <button type="button" role="option" data-picker-key="budget" data-picker-value="all" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-brand-amber bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-light-surface-container-lowest text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">account_balance_wallet</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">Mọi mức kinh phí</span>
+                      <span class="text-body-sm text-light-on-surface-variant">Không giới hạn ngân sách</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+                </button>
+                <button type="button" role="option" data-picker-key="budget" data-picker-value="low" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-transparent hover:bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-brand-peach text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">savings</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">Dưới 5 triệu VNĐ</span>
+                      <span class="text-body-sm text-light-on-surface-variant">Ngân sách tiết kiệm</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0 hidden" aria-hidden="true">check_circle</span>
+                </button>
+                <button type="button" role="option" data-picker-key="budget" data-picker-value="mid" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-transparent hover:bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-brand-peach text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">payments</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">5 - 10 triệu VNĐ</span>
+                      <span class="text-body-sm text-light-on-surface-variant">Phổ biến, dễ tiếp cận</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0 hidden" aria-hidden="true">check_circle</span>
+                </button>
+                <button type="button" role="option" data-picker-key="budget" data-picker-value="high" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-transparent hover:bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-brand-peach text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">workspace_premium</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">10 - 20 triệu VNĐ</span>
+                      <span class="text-body-sm text-light-on-surface-variant">Thuần chủng chất lượng</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0 hidden" aria-hidden="true">check_circle</span>
+                </button>
+                <button type="button" role="option" data-picker-key="budget" data-picker-value="premium" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-transparent hover:bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-brand-peach text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">diamond</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">Trên 20 triệu VNĐ</span>
+                      <span class="text-body-sm text-light-on-surface-variant">Dòng cao cấp &amp; đặc biệt</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0 hidden" aria-hidden="true">check_circle</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Không gian sống -->
+            <div class="relative flex flex-col gap-gutter-xs" data-picker-root="space">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-brand-navy flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-lg text-light-secondary" aria-hidden="true">apartment</span>
+                Không gian sống
+              </span>
+              <input type="hidden" id="filter-space" value="all">
+              <button type="button" id="picker-trigger-space" aria-expanded="false" aria-haspopup="listbox" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface flex items-center justify-between gap-gutter-xs hover:border-brand-amber focus:border-brand-navy focus:ring-2 focus:ring-brand-amber transition-colors duration-state-change ease-state-change">
+                <span id="picker-label-space" class="truncate text-left">Tất cả không gian</span>
+                <span class="material-symbols-outlined text-body-lg text-brand-navy shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="picker-panel-space" hidden role="listbox" aria-label="Chọn không gian sống" class="absolute left-0 right-0 top-full mt-2 z-40 rounded-xl bg-light-surface-container-lowest border border-brand-amber shadow-elevation-3 p-gutter-sm flex flex-col gap-gutter-xs min-w-[260px] dh-animate-enter">
+                <div class="flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-lg bg-brand-peach text-brand-navy font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+                  <span>Chọn không gian nhà ở của bạn</span>
+                </div>
+                <button type="button" role="option" data-picker-key="space" data-picker-value="all" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-brand-amber bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-light-surface-container-lowest text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">home</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">Tất cả không gian</span>
+                      <span class="text-body-sm text-light-on-surface-variant">Mọi loại hình nhà ở</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+                </button>
+                <button type="button" role="option" data-picker-key="space" data-picker-value="apartment" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-transparent hover:bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-brand-peach text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">apartment</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">Chung cư nhỏ (&lt; 50m²)</span>
+                      <span class="text-body-sm text-light-on-surface-variant">Ưu tiên nhỏ gọn, ít sủa</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0 hidden" aria-hidden="true">check_circle</span>
+                </button>
+                <button type="button" role="option" data-picker-key="space" data-picker-value="townhouse" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-transparent hover:bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-brand-peach text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">house</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">Nhà phố vừa</span>
+                      <span class="text-body-sm text-light-on-surface-variant">Thoải mái sinh hoạt</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0 hidden" aria-hidden="true">check_circle</span>
+                </button>
+                <button type="button" role="option" data-picker-key="space" data-picker-value="garden" class="picker-opt w-full text-left px-gutter-sm py-2 rounded-lg border border-transparent hover:bg-brand-peach flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+                  <span class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-8 h-8 rounded-full bg-brand-peach text-brand-navy flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">yard</span></span>
+                    <span class="flex flex-col min-w-0">
+                      <span class="font-label text-label-md text-brand-navy">Nhà có sân vườn rộng</span>
+                      <span class="text-body-sm text-light-on-surface-variant">Hợp giống lớn, năng động</span>
+                    </span>
+                  </span>
+                  <span class="picker-check material-symbols-outlined text-body-lg text-light-primary shrink-0 hidden" aria-hidden="true">check_circle</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tìm theo tên giống hoặc ghi chú -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-brand-navy flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-lg text-light-secondary" aria-hidden="true">search</span>
+                Tìm nhanh giống chó
+              </span>
+              <input id="filter-search" type="search" placeholder="Ví dụ: Corgi, Poodle, Shiba..." class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-brand-navy focus:ring-2 focus:ring-brand-amber">
+            </label>
+          </div>
+
+          <!-- Tiêu chí chọn giống (Filter Chips) -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-brand-navy">Tiêu chí chọn giống ưu tiên:</span>
+            <div id="criteria-chips" class="flex flex-wrap items-center gap-gutter-sm">
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-trait="small" class="trait-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-brand-peach hover:border-brand-amber">
+                <span data-design-text-token="label-md">Nhỏ con</span>
+              </button>
+
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-trait="low-shed" class="trait-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-brand-peach hover:border-brand-amber">
+                <span data-design-text-token="label-md">Ít rụng lông</span>
+              </button>
+
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-trait="trainable" class="trait-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-brand-peach hover:border-brand-amber">
+                <span data-design-text-token="label-md">Dễ huấn luyện</span>
+              </button>
+
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-trait="kid-friendly" class="trait-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-brand-peach hover:border-brand-amber">
+                <span data-design-text-token="label-md">Thân thiện trẻ em</span>
+              </button>
+
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-trait="quiet" class="trait-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-brand-peach hover:border-brand-amber">
+                <span data-design-text-token="label-md">Ít sủa</span>
+              </button>
+
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-trait="heat-tolerant" class="trait-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-brand-peach hover:border-brand-amber">
+                <span data-design-text-token="label-md">Chịu nóng tốt</span>
+              </button>
+
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-trait="unique" class="trait-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-brand-peach hover:border-brand-amber">
+                <span data-design-text-token="label-md">Độc đáo / Ấn tượng</span>
+              </button>
+
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" data-trait="guard" class="trait-chip inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-brand-peach hover:border-brand-amber">
+                <span data-design-text-token="label-md">Trông nhà / Bảo vệ</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Breed Selection Header & Selected Summary -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-sm sm:text-headline-md text-brand-navy">
+              Danh sách giống chó
+            </h2>
+            <span id="breed-count-badge" data-design-text-token="label-md" class="px-gutter-md py-1 rounded-full bg-brand-peach text-brand-navy font-label text-label-md tabular-nums">
+              24 giống phù hợp
+            </span>
+          </div>
+          <div id="selected-breed-banner" hidden class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+            <span id="selected-breed-text" data-design-text-token="label-md" class="font-label text-label-md">Đã chọn: Pembroke Welsh Corgi</span>
+          </div>
+        </div>
+
+        <!-- Breed Selection Grid -->
+        <div id="breed-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Populated dynamically by script -->
+        </div>
+
+        <!-- Pagination Bar (Max 6 breeds per page) -->
+        <nav id="breed-pagination" aria-label="Phân trang danh sách giống chó" class="flex flex-wrap items-center justify-between gap-gutter-md bg-light-surface-container-lowest rounded-xl border border-light-outline-variant px-gutter-lg py-gutter-md">
+          <span id="pagination-info" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant tabular-nums">
+            Hiển thị 1–6 / 24 giống (Trang 1 / 4)
+          </span>
+          <div id="pagination-controls" class="flex flex-wrap items-center gap-gutter-xs">
+            <!-- Populated dynamically -->
+          </div>
+        </nav>
+
+        <!-- Empty State (hidden unless no match) -->
+        <div id="breed-empty-state" hidden class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-display-lg text-light-secondary" aria-hidden="true">pets</span>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-brand-navy">Chưa tìm thấy giống chó khớp hoàn toàn</h3>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant max-w-md">
+            Bạn có thể bỏ bớt tiêu chí hoặc hỏi trực tiếp Chat box tư vấn để được gợi ý giống chó gần nhất với điều kiện của mình.
+          </p>
+          <button id="empty-reset-btn" type="button" class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+            <span data-design-text-token="label-md">Xem tất cả giống chó</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- VIEW 3: BẢNG CÂU HỎI TƯ VẤN TIÊU CHÍ CHỌN CHÓ -->
+      <section id="view-quiz" hidden class="flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-sm sm:text-headline-md text-brand-navy">
+                Bảng câu hỏi tư vấn tiêu chí chọn chó
+              </h1>
+              <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+                Trả lời nhanh 5 câu hỏi dựa trên thói quen sinh hoạt, không gian sống và khí hậu để DogHub gợi ý giống chó phù hợp nhất.
+              </p>
+            </div>
+            <button id="quiz-back-home-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-low text-brand-navy border border-light-outline-variant font-label text-label-md hover:bg-brand-peach">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Về trang chính</span>
+            </button>
+          </div>
+
+          <!-- 5 Questions Form -->
+          <form id="quiz-form" class="flex flex-col gap-gutter-lg">
+            <!-- Câu 1: Kinh nghiệm & Thời gian -->
+            <fieldset class="flex flex-col gap-gutter-sm">
+              <legend data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">
+                1. Kinh nghiệm nuôi chó và thời gian bạn có thể dành để dắt bé đi dạo mỗi ngày?
+              </legend>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_time" value="low" class="mt-1 text-light-primary focus:ring-brand-amber" checked>
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Lần đầu nuôi, ít thời gian (&lt; 30 phút/ngày)</span>
+                </label>
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_time" value="medium" class="mt-1 text-light-primary focus:ring-brand-amber">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Đã từng nuôi, có 30–60 phút/ngày</span>
+                </label>
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_time" value="high" class="mt-1 text-light-primary focus:ring-brand-amber">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Rất rảnh, thích vận động (&gt; 1 giờ/ngày)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Câu 2: Không gian & Khí hậu vùng miền -->
+            <fieldset class="flex flex-col gap-gutter-sm">
+              <legend data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">
+                2. Không gian sống và khí hậu nơi bạn đang ở như thế nào?
+              </legend>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_env" value="apartment_hot" class="mt-1 text-light-primary focus:ring-brand-amber" checked>
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Chung cư nhỏ, khí hậu nóng ẩm (Miền Nam/Trung)</span>
+                </label>
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_env" value="townhouse_4season" class="mt-1 text-light-primary focus:ring-brand-amber">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Nhà phố vừa, khí hậu 4 mùa (Miền Bắc)</span>
+                </label>
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_env" value="garden" class="mt-1 text-light-primary focus:ring-brand-amber">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Nhà có sân vườn rộng, thoáng mát</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Câu 3: Mức độ ưu tiên sạch sẽ & ít rụng lông -->
+            <fieldset class="flex flex-col gap-gutter-sm">
+              <legend data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">
+                3. Bạn quan tâm đến tiêu chí sạch sẽ và ít rụng lông ở mức nào?
+              </legend>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_clean" value="strict" class="mt-1 text-light-primary focus:ring-brand-amber" checked>
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Rất ưu tiên ít rụng lông, không mùi hôi</span>
+                </label>
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_clean" value="moderate" class="mt-1 text-light-primary focus:ring-brand-amber">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Bình thường, có thể chải lông vài lần/tuần</span>
+                </label>
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_clean" value="relaxed" class="mt-1 text-light-primary focus:ring-brand-amber">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Không ngại rụng lông, miễn bé thân thiện</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Câu 4: Thành viên gia đình & Độ ồn -->
+            <fieldset class="flex flex-col gap-gutter-sm">
+              <legend data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">
+                4. Tính cách và môi trường gia đình bạn ưu tiên điều gì nhất?
+              </legend>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_temper" value="quiet" class="mt-1 text-light-primary focus:ring-brand-amber" checked>
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Điềm tĩnh, ít sủa để tránh ảnh hưởng hàng xóm</span>
+                </label>
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_temper" value="kids" class="mt-1 text-light-primary focus:ring-brand-amber">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Nhà có trẻ nhỏ, cần chó hiền lành, dễ huấn luyện</span>
+                </label>
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_temper" value="guard" class="mt-1 text-light-primary focus:ring-brand-amber">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Lanh lợi, khỏe mạnh, biết trông giữ nhà</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Câu 5: Kinh phí dự kiến -->
+            <fieldset class="flex flex-col gap-gutter-sm">
+              <legend data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">
+                5. Mức kinh phí dự kiến để đón bé về nhà?
+              </legend>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_budget" value="low" class="mt-1 text-light-primary focus:ring-brand-amber">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Dưới 5 triệu VNĐ</span>
+                </label>
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_budget" value="mid" class="mt-1 text-light-primary focus:ring-brand-amber" checked>
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">5 – 10 triệu VNĐ</span>
+                </label>
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_budget" value="high" class="mt-1 text-light-primary focus:ring-brand-amber">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">10 – 20 triệu VNĐ</span>
+                </label>
+                <label class="quiz-option flex items-start gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low cursor-pointer hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+                  <input type="radio" name="q_budget" value="premium" class="mt-1 text-light-primary focus:ring-brand-amber">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface">Trên 20 triệu VNĐ</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg">Xem gợi ý &amp; Áp dụng tiêu chí</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Quiz Result Card -->
+          <div id="quiz-result-box" hidden class="rounded-xl border border-brand-amber bg-brand-peach p-gutter-lg flex flex-col gap-gutter-md dh-animate-enter">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Kết quả phân tích tiêu chí</span>
+                <h2 id="quiz-result-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-brand-navy">Gợi ý hàng đầu: Toy Poodle</h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <a id="quiz-open-results-link" href="./ket-qua.html" class="px-gutter-lg py-2.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md hover:bg-light-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">Xem trang Kết quả chi tiết</span>
+                </a>
+                <button id="quiz-apply-home-btn" type="button" class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+                  <span data-design-text-token="label-md">Xem danh sách đã lọc ở Trang chính</span>
+                </button>
+              </div>
+            </div>
+            <p id="quiz-result-desc" data-design-text-token="body-md" class="text-body-md text-light-on-surface"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: CHAT BOX TƯ VẤN (Care & Breed Advisor) -->
+      <section id="view-chat" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Sidebar: Profile Summary + Quick Questions -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-brand-navy">Hồ sơ của bạn</h2>
+              <button id="back-to-home-btn" type="button" class="text-label-md font-label text-light-secondary hover:underline flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+                <span data-design-text-token="label-md">Về trang chính</span>
+              </button>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
+              Trợ lý DogHub sử dụng thông tin bạn đã chọn ở Trang chính để tư vấn chính xác hơn:
+            </p>
+            <div id="chat-profile-summary" class="flex flex-col gap-gutter-xs bg-light-surface-container-low rounded-lg p-gutter-md text-body-sm text-light-on-surface">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand-navy">Câu hỏi gợi ý nhanh</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <button type="button" data-quick-q="Giống chó nào ít rụng lông và phù hợp chung cư nhỏ?" class="quick-q-btn flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-lg bg-light-surface-container-low text-brand-navy text-left border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-brand-peach">
+                <span class="material-symbols-outlined text-body-lg text-light-secondary" aria-hidden="true">pets</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Chó ít rụng lông cho chung cư nhỏ?</span>
+              </button>
+              <button type="button" data-quick-q="Lịch tiêm phòng và tẩy giun chuẩn cho chó con mới đón về?" class="quick-q-btn flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-lg bg-light-surface-container-low text-brand-navy text-left border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-brand-peach">
+                <span class="material-symbols-outlined text-body-lg text-light-secondary" aria-hidden="true">vaccines</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Lịch tiêm phòng cho chó con?</span>
+              </button>
+              <button type="button" data-quick-q="Chi phí nuôi Corgi hoặc Poodle mỗi tháng khoảng bao nhiêu?" class="quick-q-btn flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-lg bg-light-surface-container-low text-brand-navy text-left border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-brand-peach">
+                <span class="material-symbols-outlined text-body-lg text-light-secondary" aria-hidden="true">payments</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Chi phí nuôi mỗi tháng bao nhiêu?</span>
+              </button>
+              <button type="button" data-quick-q="Cách chăm sóc da và lông chó vào mùa nắng nóng ở miền Nam?" class="quick-q-btn flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-lg bg-light-surface-container-low text-brand-navy text-left border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-brand-peach">
+                <span class="material-symbols-outlined text-body-lg text-light-secondary" aria-hidden="true">wb_sunny</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Chăm sóc chó mùa nóng?</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Main Chat Box -->
+        <div class="lg:col-span-8 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant flex flex-col overflow-hidden">
+          <!-- Chat Header -->
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded-full bg-brand-peach border border-brand-amber flex items-center justify-center">
+                <span class="material-symbols-outlined text-brand-navy text-title-lg" aria-hidden="true">support_agent</span>
+              </div>
+              <div>
+                <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-brand-navy">Chat box tư vấn DogHub</h1>
+                <p id="chat-backend-status" data-design-text-token="body-sm" class="text-body-sm text-success font-label">Đang kiểm tra kết nối AI Backend...</p>
+              </div>
+            </div>
+            <button id="clear-chat-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-brand-navy border border-light-outline-variant font-label text-label-sm hover:bg-brand-peach transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete_sweep</span>
+              <span>Xóa hội thoại</span>
+            </button>
+          </div>
+
+          <!-- Chat Messages Area -->
+          <div id="chat-messages" class="p-gutter-lg flex flex-col gap-gutter-md min-h-96 max-h-[520px] overflow-y-auto">
+            <!-- Initial Bot Message -->
+            <div class="flex items-start gap-gutter-sm max-w-2xl">
+              <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">pets</span>
+              </div>
+              <div class="bg-light-surface-container-low rounded-xl rounded-tl-sm p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-navy">Chuyên gia DogHub</span>
+                <p data-design-text-token="body-md" class="text-body-md text-light-on-surface">
+                  Xin chào! Mình là trợ lý tư vấn của DogHub. Bạn đang phân vân chọn giống chó theo không gian sống, kinh phí hay cần hướng dẫn chăm sóc, dinh dưỡng và tiêm phòng cho bé cún? Hãy nhắn cho mình nhé!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat Input Form -->
+          <form id="chat-form" class="p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center gap-gutter-sm">
+            <input id="chat-input" type="text" placeholder="Nhập câu hỏi về cách chăm sóc hoặc chọn giống chó..." class="flex-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-3 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-brand-navy focus:ring-2 focus:ring-brand-amber">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg">Gửi</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest mt-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm text-body-sm text-light-on-surface-variant">
+        <span data-design-text-token="body-sm">DogHub — Nền tảng chọn giống chó và tư vấn chăm sóc thú cưng tại Việt Nam.</span>
+        <span data-design-text-token="body-sm">Dogs. People. Everywhere.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const breeds = [
+        {
+          id: 'poodle',
+          name: 'Toy Poodle',
+          subtitle: 'Siêu nhỏ • Top 1 thông minh, ít rụng lông',
+          image: '../asset/image/breed-poodle.jpg',
+          budgetLabel: '8 - 18 triệu',
+          budgetTier: 'mid',
+          budgetTiers: ['mid', 'high'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['apartment', 'townhouse', 'garden'],
+          traits: ['small', 'low-shed', 'trainable', 'kid-friendly', 'heat-tolerant'],
+          summary: 'Top 1 thông minh nhóm nhỏ, không mùi và ít rụng lông; hợp chung cư nhỏ, cần cắt tỉa lông 2–3 tháng/lần.'
+        },
+        {
+          id: 'corgi',
+          name: 'Pembroke Welsh Corgi',
+          subtitle: 'Quốc dân 2026 • Thân thiện, năng động',
+          image: '../asset/image/breed-corgi.jpg',
+          budgetLabel: '8 - 18 triệu',
+          budgetTier: 'high',
+          budgetTiers: ['mid', 'high'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden', 'apartment'],
+          traits: ['trainable', 'kid-friendly'],
+          summary: 'Giống chó quốc dân tại Việt Nam 2026, rất quấn chủ và thông minh nhưng rụng lông nhiều, dễ béo phì.'
+        },
+        {
+          id: 'pug',
+          name: 'Pug Mặt Xệ',
+          subtitle: 'Nhỏ con • Ít sủa, hiền lành',
+          image: '../asset/image/breed-pug.jpg',
+          budgetLabel: '5 - 10 triệu',
+          budgetTier: 'mid',
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['apartment', 'townhouse'],
+          traits: ['small', 'kid-friendly', 'quiet'],
+          heatWarning: 'Mặt xệ dễ sốc nhiệt, cần phòng mát',
+          summary: 'Tính cách hiền, ít vận động và rất dính người; hợp căn hộ nhưng cần vệ sinh kẽ mặt và giữ mát trưa hè.'
+        },
+        {
+          id: 'shiba',
+          name: 'Shiba Inu',
+          subtitle: 'Sạch sẽ • Độc lập, ít sủa',
+          image: '../asset/image/breed-shiba.jpg',
+          budgetLabel: '15 - 30 triệu',
+          budgetTier: 'premium',
+          budgetTiers: ['high', 'premium'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden', 'apartment'],
+          traits: ['quiet', 'heat-tolerant'],
+          summary: 'Rất sạch sẽ như mèo, ít sủa bậy nhưng tính độc lập cao và khó gọi về, cần xã hội hóa sớm.'
+        },
+        {
+          id: 'golden',
+          name: 'Golden Retriever',
+          subtitle: 'Chó gia đình số 1 • Hiền hậu, thông minh',
+          image: '../asset/image/breed-golden.jpg',
+          budgetLabel: '8 - 25 triệu',
+          budgetTier: 'high',
+          budgetTiers: ['high', 'premium'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden'],
+          traits: ['trainable', 'kid-friendly'],
+          summary: 'Cỡ lớn, siêu hiền lành và tha thứ tốt cho người mới nuôi; lý tưởng cho nhà phố rộng hoặc sân vườn.'
+        },
+        {
+          id: 'chihuahua',
+          name: 'Chihuahua',
+          subtitle: 'Siêu nhỏ (< 3kg) • Gọn gàng, trung thành',
+          image: '../asset/image/breed-chihuahua.jpg',
+          budgetLabel: '5 - 15 triệu',
+          budgetTier: 'mid',
+          budgetTiers: ['low', 'mid'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['apartment', 'townhouse'],
+          traits: ['small', 'low-shed', 'heat-tolerant'],
+          summary: 'Kích thước siêu nhỏ gọn, ít rụng lông và hợp chung cư, nhưng dễ lạnh, nhạy cảm đường huyết và hay sủa.'
+        },
+        {
+          id: 'bichon',
+          name: 'Bichon Frise',
+          subtitle: 'Không rụng lông • Trắng bồng bềnh, vui vẻ',
+          image: '../asset/image/breed-bichon.jpg',
+          budgetLabel: '8 - 18 triệu',
+          budgetTier: 'high',
+          budgetTiers: ['mid', 'high'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['apartment', 'townhouse'],
+          traits: ['small', 'low-shed', 'kid-friendly', 'quiet'],
+          summary: 'Nhóm lông không rụng phù hợp người nhạy cảm dị ứng, tính tình dịu dàng và sạch sẽ trong căn hộ.'
+        },
+        {
+          id: 'french_bulldog',
+          name: 'French Bulldog (Bò Pháp)',
+          subtitle: 'Mặt dẹt • Ít sủa, hợp người bận rộn',
+          image: '../asset/image/breed-french_bulldog.jpg',
+          budgetLabel: '18 - 35 triệu',
+          budgetTier: 'premium',
+          budgetTiers: ['high', 'premium'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['apartment', 'townhouse'],
+          traits: ['small', 'low-shed', 'quiet', 'kid-friendly'],
+          heatWarning: 'Mặt dẹt dễ ngạt thở & sốc nhiệt, cần điều hòa',
+          summary: 'Ít sủa và ngủ nhiều nên hợp người bận rộn, nhưng chi phí y tế hô hấp và da liễu cao, cần điều hòa mát.'
+        },
+        {
+          id: 'husky',
+          name: 'Siberian Husky',
+          subtitle: 'Lông kép dày • Năng động, hay chạy trốn',
+          image: '../asset/image/breed-husky.jpg',
+          budgetLabel: '5 - 15 triệu',
+          budgetTier: 'mid',
+          budgetTiers: ['mid', 'high'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden'],
+          traits: ['kid-friendly'],
+          heatWarning: 'Lông dày, nóng dễ sốc nhiệt',
+          summary: 'Tính cách vui nhộn, hiền với người nhưng rụng lông rất nhiều, cần không gian lớn và môi trường mát mẻ.'
+        },
+        {
+          id: 'beagle',
+          name: 'Beagle',
+          subtitle: 'Cỡ nhỏ-vừa • Mũi nhạy, hiếu động',
+          image: '../asset/image/breed-beagle.jpg',
+          budgetLabel: '5 - 15 triệu',
+          budgetTier: 'mid',
+          budgetTiers: ['low', 'mid'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden'],
+          traits: ['low-shed', 'trainable', 'kid-friendly', 'heat-tolerant'],
+          summary: 'Khỏe mạnh, lông ngắn dễ vệ sinh và thân thiện trẻ em, nhưng cần vận động nhiều và kiểm soát cân nặng.'
+        },
+        {
+          id: 'pomeranian',
+          name: 'Pomeranian (Phốc Sóc)',
+          subtitle: 'Siêu nhỏ • Lông bồng bềnh, lanh lợi',
+          image: '../asset/image/breed-pomeranian.jpg',
+          budgetLabel: '7 - 25 triệu',
+          budgetTier: 'high',
+          budgetTiers: ['mid', 'high'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['apartment', 'townhouse'],
+          traits: ['small', 'trainable', 'kid-friendly'],
+          summary: 'Ngoại hình nhỏ xinh, thông minh và nhí nhảnh, nhưng hay sủa và cần chải lông hằng ngày để tránh rối.'
+        },
+        {
+          id: 'dachshund',
+          name: 'Dachshund (Lạp Xưởng)',
+          subtitle: 'Nhỏ gọn • Lông sát sạch sẽ',
+          image: '../asset/image/breed-dachshund.jpg',
+          budgetLabel: '5 - 10 triệu',
+          budgetTier: 'mid',
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['apartment', 'townhouse'],
+          traits: ['small', 'low-shed', 'heat-tolerant'],
+          summary: 'Thân dài chân ngắn đáng yêu, lông sát rất ít rụng và sạch sẽ, cần hạn chế leo cầu thang bảo vệ cột sống.'
+        },
+        {
+          id: 'labrador',
+          name: 'Labrador Retriever',
+          subtitle: 'Cỡ lớn • Hòa đồng, siêu dễ huấn luyện',
+          image: '../asset/image/breed-labrador.jpg',
+          budgetLabel: '7 - 20 triệu',
+          budgetTier: 'high',
+          budgetTiers: ['mid', 'high'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden'],
+          traits: ['low-shed', 'trainable', 'kid-friendly', 'heat-tolerant'],
+          summary: 'Tính cách hòa đồng hàng đầu, dễ huấn luyện, lông ngắn dễ chăm nhưng cần kiểm soát ăn uống tránh béo phì.'
+        },
+        {
+          id: 'chowchow',
+          name: 'Chow Chow',
+          subtitle: 'Điềm tĩnh • Lông xù dày, độc lập',
+          image: '../asset/image/breed-chowchow.jpg',
+          budgetLabel: '10 - 20 triệu',
+          budgetTier: 'high',
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden'],
+          traits: ['quiet'],
+          heatWarning: 'Nguy cơ sốc nhiệt cao, cần phòng mát',
+          summary: 'Ít sủa và giữ khoảng cách điềm đạm, nhưng bộ lông kép rất dày khiến giống này nhạy cảm cao với nắng nóng đô thị.'
+        },
+        {
+          id: 'cavalier',
+          name: 'Cavalier King Charles',
+          subtitle: 'Cỡ nhỏ • Dịu dàng, yên tĩnh',
+          image: '../asset/image/breed-cavalier.jpg',
+          budgetLabel: '10 - 20 triệu',
+          budgetTier: 'high',
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['apartment', 'townhouse'],
+          traits: ['small', 'kid-friendly', 'quiet', 'trainable'],
+          heatWarning: 'Cần giữ mát khi trời oi bức',
+          summary: 'Rất dịu dàng, ít sủa và quấn người, hợp căn hộ chung cư nhưng cần giữ mát và khám tim mạch định kỳ.'
+        },
+        {
+          id: 'samoyed',
+          name: 'Samoyed',
+          subtitle: 'Lông trắng dày • Thân thiện, vui tươi',
+          image: '../asset/image/breed-samoyed.jpg',
+          budgetLabel: '15 - 40 triệu',
+          budgetTier: 'premium',
+          budgetTiers: ['high', 'premium'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden'],
+          traits: ['kid-friendly', 'trainable'],
+          heatWarning: 'Rụng lông nhiều, cần điều hòa mùa nóng',
+          summary: 'Nổi tiếng với nụ cười thân thiện, đòi hỏi không gian thoáng mát, chải lông hằng ngày và spa định kỳ.'
+        },
+        {
+          id: 'yorkshire',
+          name: 'Yorkshire Terrier (Yorkie)',
+          subtitle: 'Siêu nhỏ (< 3kg) • Lông như tóc, ít rụng',
+          image: '../asset/image/breed-yorkshire.jpg',
+          budgetLabel: '10 - 30 triệu',
+          budgetTier: 'high',
+          budgetTiers: ['high', 'premium'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['apartment', 'townhouse'],
+          traits: ['small', 'low-shed', 'kid-friendly'],
+          summary: 'Lông dài mượt như tóc người và cực kỳ ít rụng (hypoallergenic), hợp căn hộ nhưng cần cắt tỉa định kỳ.'
+        },
+        {
+          id: 'maltese',
+          name: 'Maltese',
+          subtitle: 'Siêu nhỏ (< 3kg) • Trắng tinh, ít sủa',
+          image: '../asset/image/breed-maltese.jpg',
+          budgetLabel: '8 - 20 triệu',
+          budgetTier: 'mid',
+          budgetTiers: ['mid', 'high'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['apartment', 'townhouse'],
+          traits: ['small', 'low-shed', 'quiet', 'kid-friendly'],
+          summary: 'Dịu dàng, rất dính người và ít sủa, phù hợp chung cư; cần chải lông hằng ngày và lau vùng mắt thường xuyên.'
+        },
+        {
+          id: 'border_collie',
+          name: 'Border Collie',
+          subtitle: 'Cỡ vừa • Thông minh số 1 thế giới',
+          image: '../asset/image/breed-border_collie.jpg',
+          budgetLabel: '8 - 20 triệu',
+          budgetTier: 'high',
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden'],
+          traits: ['trainable', 'kid-friendly'],
+          summary: 'Xếp hạng 1 trí thông minh loài chó, cực kỳ năng động và hợp thể thao ngoài trời; cần vận động nhiều mỗi ngày.'
+        },
+        {
+          id: 'german_shepherd',
+          name: 'German Shepherd (Béc-giê)',
+          subtitle: 'Cỡ lớn • Trông nhà & bảo vệ chuẩn mực',
+          image: '../asset/image/breed-german_shepherd.jpg',
+          budgetLabel: '8 - 30 triệu',
+          budgetTier: 'high',
+          budgetTiers: ['high', 'premium'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden'],
+          traits: ['trainable', 'kid-friendly', 'guard'],
+          summary: 'Trung thành, thông minh và bảo vệ gia đình tuyệt vời; cần sân rộng, huấn luyện bài bản và xã hội hóa sớm.'
+        },
+        {
+          id: 'alaskan',
+          name: 'Alaskan Malamute',
+          subtitle: 'Cỡ lớn • Lông dày, hiền hòa',
+          image: '../asset/image/breed-alaskan.jpg',
+          budgetLabel: '10 - 30 triệu',
+          budgetTier: 'high',
+          budgetTiers: ['high', 'premium'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden'],
+          traits: ['kid-friendly', 'unique', 'guard'],
+          heatWarning: 'Lông rất dày, cần điều hòa 24/7 ở miền Nam',
+          summary: 'To lớn, hiền với người và rất ấn tượng; phù hợp khí hậu mát miền Bắc hoặc nhà có điều hòa liên tục.'
+        },
+        {
+          id: 'cane_corso',
+          name: 'Cane Corso',
+          subtitle: 'Giants 2026 • Uy nghi, vệ sĩ bản năng',
+          image: '../asset/image/breed-cane_corso.jpg',
+          budgetLabel: '20 - 60 triệu',
+          budgetTier: 'premium',
+          budgetTiers: ['premium'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden'],
+          traits: ['quiet', 'trainable', 'low-shed', 'unique', 'guard'],
+          summary: 'Giống chó khổng lồ cao cấp, ít sủa và bảo vệ gia đình bản năng; cần chủ có kinh nghiệm và chi phí y tế tốt.'
+        },
+        {
+          id: 'english_bulldog',
+          name: 'English Bulldog (Bulldog Anh)',
+          subtitle: 'Đặc biệt • Ngầu, điềm tĩnh, ít vận động',
+          image: '../asset/image/breed-english_bulldog.jpg',
+          budgetLabel: '20 - 60 triệu',
+          budgetTier: 'premium',
+          budgetTiers: ['premium'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['apartment', 'townhouse'],
+          traits: ['small', 'quiet', 'kid-friendly', 'low-shed', 'unique'],
+          heatWarning: 'Mặt dẹt dễ sốc nhiệt, cần điều hòa 24/7',
+          summary: 'Ngoại hình ngầu và rất trung thành, ít vận động; cần điều hòa mát và chăm sóc kỹ kẽ da, hô hấp.'
+        },
+        {
+          id: 'doberman',
+          name: 'Doberman Pinscher',
+          subtitle: 'Vệ sĩ thể thao • Thông minh, bám chủ',
+          image: '../asset/image/breed-doberman.jpg',
+          budgetLabel: '12 - 35 triệu',
+          budgetTier: 'premium',
+          budgetTiers: ['high', 'premium'],
+          regions: ['bac', 'trung', 'nam'],
+          spaces: ['townhouse', 'garden'],
+          traits: ['trainable', 'low-shed', 'kid-friendly', 'unique', 'guard'],
+          summary: 'Thân hình thể thao thanh thoát, lông sát dễ chăm và bảo vệ chủ xuất sắc; cần vận động và giữ ấm mùa lạnh.'
+        }
+      ];
+
+      const state = {
+        region: 'all',
+        budget: 'all',
+        space: 'all',
+        search: '',
+        traits: new Set(),
+        selectedBreedId: null,
+        activeView: 'home',
+        currentPage: 1,
+        pageSize: 6
+      };
+
+      const regionLabels = {
+        all: 'Tất cả vùng miền',
+        bac: 'Miền Bắc',
+        trung: 'Miền Trung',
+        nam: 'Miền Nam'
+      };
+      const budgetLabels = {
+        all: 'Chưa giới hạn',
+        low: 'Dưới 5 triệu VNĐ',
+        mid: '5 - 10 triệu VNĐ',
+        high: '10 - 20 triệu VNĐ',
+        premium: 'Trên 20 triệu VNĐ'
+      };
+      const spaceLabels = {
+        all: 'Tất cả không gian',
+        apartment: 'Chung cư nhỏ (< 50m²)',
+        townhouse: 'Nhà phố vừa',
+        garden: 'Nhà có sân vườn rộng'
+      };
+      const traitLabels = {
+        small: 'Nhỏ con',
+        'low-shed': 'Ít rụng lông',
+        trainable: 'Dễ huấn luyện',
+        'kid-friendly': 'Thân thiện trẻ em',
+        quiet: 'Ít sủa',
+        'heat-tolerant': 'Chịu nóng tốt',
+        unique: 'Độc đáo / Ấn tượng',
+        guard: 'Trông nhà / Bảo vệ'
+      };
+
+      const iconMenuTrigger = document.getElementById('icon-menu-trigger');
+      const iconMenuPanel = document.getElementById('icon-menu-panel');
+      const viewHome = document.getElementById('view-home');
+      const viewQuiz = document.getElementById('view-quiz');
+      const viewChat = document.getElementById('view-chat');
+      const activePageLabel = document.getElementById('active-page-label');
+      const menuNavHome = document.getElementById('menu-nav-home');
+      const menuNavQuiz = document.getElementById('menu-nav-quiz');
+      const menuNavChat = document.getElementById('menu-nav-chat');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function setMenuOpen(open) {
+        iconMenuTrigger.setAttribute('aria-expanded', String(open));
+        iconMenuPanel.hidden = !open;
+      }
+
+      iconMenuTrigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setMenuOpen(iconMenuPanel.hidden);
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!iconMenuPanel.hidden && !iconMenuPanel.contains(e.target) && e.target !== iconMenuTrigger) {
+          setMenuOpen(false);
+        }
+      });
+
+      function setNavButtonActive(btn, active) {
+        if (active) {
+          btn.classList.add('bg-brand-peach', 'text-brand-navy');
+          btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
+        } else {
+          btn.classList.remove('bg-brand-peach', 'text-brand-navy');
+          btn.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+        }
+      }
+
+      function switchView(target) {
+        state.activeView = target;
+        viewHome.hidden = target !== 'home';
+        viewQuiz.hidden = target !== 'quiz';
+        viewChat.hidden = target !== 'chat';
+        setNavButtonActive(menuNavHome, target === 'home');
+        setNavButtonActive(menuNavQuiz, target === 'quiz');
+        setNavButtonActive(menuNavChat, target === 'chat');
+        if (target === 'home') {
+          activePageLabel.textContent = 'Trang chính';
+        } else if (target === 'quiz') {
+          activePageLabel.textContent = 'Bảng câu hỏi tư vấn';
+        } else {
+          activePageLabel.textContent = 'Chat box tư vấn';
+          renderProfileSummary();
+        }
+        setMenuOpen(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      menuNavHome.addEventListener('click', function () { switchView('home'); });
+      menuNavQuiz.addEventListener('click', function () { switchView('quiz'); });
+      menuNavChat.addEventListener('click', function () { switchView('chat'); });
+      document.getElementById('brand-home-btn').addEventListener('click', function () { switchView('home'); });
+      document.getElementById('open-quiz-from-hero').addEventListener('click', function () { switchView('quiz'); });
+      document.getElementById('open-chat-from-hero').addEventListener('click', function () { switchView('chat'); });
+      document.getElementById('back-to-home-btn').addEventListener('click', function () { switchView('home'); });
+      document.getElementById('quiz-back-home-btn').addEventListener('click', function () { switchView('home'); });
+
+      document.getElementById('quiz-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const env = formData.get('q_env');
+        const clean = formData.get('q_clean');
+        const temper = formData.get('q_temper');
+        const budget = formData.get('q_budget');
+
+        state.region = env === 'apartment_hot' ? 'nam' : (env === 'townhouse_4season' ? 'bac' : 'all');
+        state.space = env === 'apartment_hot' ? 'apartment' : (env === 'townhouse_4season' ? 'townhouse' : 'garden');
+        state.budget = budget;
+        state.currentPage = 1;
+        state.traits.clear();
+
+        if (clean === 'strict') {
+          state.traits.add('low-shed');
+        }
+        if (env === 'apartment_hot') {
+          state.traits.add('small');
+          state.traits.add('heat-tolerant');
+        }
+        if (temper === 'quiet') {
+          state.traits.add('quiet');
+        } else if (temper === 'kids') {
+          state.traits.add('kid-friendly');
+          state.traits.add('trainable');
+        } else if (temper === 'guard') {
+          state.traits.add('guard');
+        }
+
+        syncPickerUI('region', state.region);
+        syncPickerUI('budget', state.budget);
+        syncPickerUI('space', state.space);
+        document.querySelectorAll('.trait-chip').forEach(function (chip) {
+          const t = chip.getAttribute('data-trait');
+          const active = state.traits.has(t);
+          chip.setAttribute('aria-pressed', String(active));
+          if (active) {
+            chip.classList.remove('bg-light-surface-container-low', 'text-light-on-surface', 'border-light-outline-variant');
+            chip.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          } else {
+            chip.classList.add('bg-light-surface-container-low', 'text-light-on-surface', 'border-light-outline-variant');
+            chip.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          }
+        });
+
+        let recTitle = 'Toy Poodle';
+        let recDesc = 'Phù hợp căn hộ chung cư, cực kỳ ít rụng lông, sạch sẽ và dễ huấn luyện cho người mới bắt đầu.';
+        let targetProfile = 'apartment';
+        if (temper === 'guard' || budget === 'premium') {
+          recTitle = budget === 'premium' ? 'Cane Corso' : 'German Shepherd (Béc-giê)';
+          recDesc = 'Giống chó bảo vệ chuẩn mực, trung thành và thông minh, phù hợp nhà phố rộng hoặc sân vườn.';
+          targetProfile = 'guard_premium';
+        } else if (budget === 'low') {
+          recTitle = 'Beagle hoặc Chihuahua';
+          recDesc = 'Giống chó quốc tế phổ biến, chi phí tiếp cận hợp lý nhất trong nhóm thuần chủng khỏe mạnh.';
+          targetProfile = 'apartment';
+        } else if (env === 'garden' || temper === 'kids') {
+          recTitle = 'Pembroke Welsh Corgi hoặc Golden Retriever';
+          recDesc = 'Hiền lành với trẻ nhỏ, thông minh và rất hợp không gian nhà phố vừa hoặc có sân vườn.';
+          targetProfile = 'family';
+        } else if (temper === 'quiet' && clean !== 'strict') {
+          recTitle = 'Shiba Inu hoặc Pug Mặt Xệ';
+          recDesc = 'Điềm tĩnh, ít sủa, phù hợp môi trường đô thị cần sự yên tĩnh.';
+          targetProfile = 'quiet_compact';
+        }
+
+        document.getElementById('quiz-result-title').textContent = 'Gợi ý hàng đầu: ' + recTitle;
+        document.getElementById('quiz-result-desc').textContent = recDesc;
+        document.getElementById('quiz-open-results-link').href = './ket-qua.html?profile=' + encodeURIComponent(targetProfile);
+        document.getElementById('quiz-result-box').hidden = false;
+        renderBreeds();
+      });
+
+      document.getElementById('quiz-apply-home-btn').addEventListener('click', function () {
+        switchView('home');
+      });
+
+      function matchesBudget(breed, budget) {
+        if (budget === 'all') return true;
+        if (Array.isArray(breed.budgetTiers)) return breed.budgetTiers.includes(budget);
+        return breed.budgetTier === budget;
+      }
+
+      function breedMatchesRegion(breed, region) {
+        if (region === 'all') return true;
+        const northernSensitive = ['alaskan', 'samoyed', 'husky', 'chowchow'];
+        const hotSensitive = ['pug', 'french_bulldog', 'english_bulldog', 'cavalier'];
+        if (northernSensitive.includes(breed.id)) return region === 'bac';
+        if (hotSensitive.includes(breed.id)) return region === 'bac' || region === 'trung';
+        return Array.isArray(breed.regions) && breed.regions.includes(region);
+      }
+
+      function computeMatchScore(breed) {
+        let score = 88;
+        if (state.region !== 'all' && breedMatchesRegion(breed, state.region)) score += 2;
+        if (state.space !== 'all' && breed.spaces.includes(state.space)) score += 4;
+        if (state.budget !== 'all' && matchesBudget(breed, state.budget)) score += 4;
+        if (state.traits.size > 0) {
+          let hits = 0;
+          state.traits.forEach(function (t) {
+            if (breed.traits.includes(t)) hits += 1;
+          });
+          score += Math.min(4, hits * 2);
+        }
+        return Math.min(99, score);
+      }
+
+      function renderBreeds() {
+        const grid = document.getElementById('breed-grid');
+        const emptyState = document.getElementById('breed-empty-state');
+        const countBadge = document.getElementById('breed-count-badge');
+
+        const filtered = breeds.filter(function (b) {
+          if (state.region !== 'all' && !breedMatchesRegion(b, state.region)) return false;
+          if (!matchesBudget(b, state.budget)) return false;
+          if (state.space !== 'all' && !b.spaces.includes(state.space)) return false;
+          if (state.search.trim()) {
+            const q = state.search.trim().toLowerCase();
+            if (!b.name.toLowerCase().includes(q) && !b.subtitle.toLowerCase().includes(q) && !b.summary.toLowerCase().includes(q)) {
+              return false;
+            }
+          }
+          for (const t of state.traits) {
+            if (!b.traits.includes(t)) return false;
+          }
+          return true;
+        });
+
+        const paginationNav = document.getElementById('breed-pagination');
+        const paginationInfo = document.getElementById('pagination-info');
+        const paginationControls = document.getElementById('pagination-controls');
+
+        countBadge.textContent = filtered.length + ' giống phù hợp';
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          paginationNav.hidden = true;
+          emptyState.hidden = false;
+          return;
+        }
+        emptyState.hidden = true;
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+        if (state.currentPage > totalPages) state.currentPage = totalPages;
+        if (state.currentPage < 1) state.currentPage = 1;
+
+        const startIdx = (state.currentPage - 1) * state.pageSize;
+        const pageItems = filtered.slice(startIdx, startIdx + state.pageSize);
+        const endIdx = startIdx + pageItems.length;
+
+        paginationNav.hidden = false;
+        paginationInfo.textContent = 'Hiển thị ' + (startIdx + 1) + '–' + endIdx + ' / ' + filtered.length + ' giống (Trang ' + state.currentPage + ' / ' + totalPages + ')';
+
+        let controlsHtml = '';
+        controlsHtml += '<button type="button" data-page-nav="prev" ' + (state.currentPage === 1 ? 'disabled' : '') + ' class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low text-brand-navy font-label text-label-md hover:bg-brand-peach disabled:opacity-40 disabled:cursor-not-allowed"><span class="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_left</span><span data-design-text-token="label-md">Trước</span></button>';
+        for (let p = 1; p <= totalPages; p++) {
+          const isActivePage = p === state.currentPage;
+          const pageCls = isActivePage
+            ? 'bg-light-primary text-light-on-primary border-light-primary'
+            : 'bg-light-surface-container-low text-brand-navy border-light-outline-variant hover:bg-brand-peach';
+          controlsHtml += '<button type="button" data-page-num="' + p + '" class="w-10 h-10 rounded-full border ' + pageCls + ' font-label text-label-md tabular-nums transition-colors duration-state-change ease-state-change"><span data-design-text-token="label-md">' + p + '</span></button>';
+        }
+        controlsHtml += '<button type="button" data-page-nav="next" ' + (state.currentPage === totalPages ? 'disabled' : '') + ' class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low text-brand-navy font-label text-label-md hover:bg-brand-peach disabled:opacity-40 disabled:cursor-not-allowed"><span data-design-text-token="label-md">Sau</span><span class="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_right</span></button>';
+        paginationControls.innerHTML = controlsHtml;
+
+        const prevBtn = paginationControls.querySelector('[data-page-nav="prev"]');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            if (state.currentPage > 1) {
+              state.currentPage -= 1;
+              renderBreeds();
+            }
+          });
+        }
+        const nextBtn = paginationControls.querySelector('[data-page-nav="next"]');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            if (state.currentPage < totalPages) {
+              state.currentPage += 1;
+              renderBreeds();
+            }
+          });
+        }
+        paginationControls.querySelectorAll('[data-page-num]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.currentPage = Number(btn.getAttribute('data-page-num'));
+            renderBreeds();
+          });
+        });
+
+        const shortRegion = { bac: 'Bắc', trung: 'Trung', nam: 'Nam' };
+
+        grid.innerHTML = pageItems.map(function (b) {
+          const isSelected = state.selectedBreedId === b.id;
+          const score = computeMatchScore(b);
+          const cardBorder = isSelected
+            ? 'border-brand-amber bg-brand-peach'
+            : 'border-light-outline-variant bg-light-surface-container-lowest';
+          const selectBtnText = isSelected ? 'Đã chọn giống này' : 'Chọn giống này';
+          const selectBtnClass = isSelected
+            ? 'bg-light-secondary text-light-on-secondary'
+            : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container';
+
+          const traitPills = b.traits.slice(0, 3).map(function (t) {
+            return '<span data-design-text-token="label-sm" class="px-gutter-sm py-1 rounded-full bg-light-surface-container-low text-brand-navy font-label text-label-sm">' + escapeHtml(traitLabels[t]) + '</span>';
+          }).join('');
+          const heatNote = b.heatWarning
+            ? '<div class="flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-lg bg-light-error-container text-light-on-error-container text-label-sm font-label"><span class="material-symbols-outlined text-body-md" aria-hidden="true">wb_sunny</span><span data-design-text-token="label-sm">' + escapeHtml(b.heatWarning) + '</span></div>'
+            : '';
+          const regionsText = b.regions.map(function (r) { return shortRegion[r] || r; }).join(' • ');
+
+          return (
+            '<article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl border ' + cardBorder + ' p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">' +
+              '<div class="flex flex-col gap-gutter-md">' +
+                '<header class="flex items-start justify-between gap-gutter-sm">' +
+                  '<div>' +
+                    '<h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-brand-navy">' + escapeHtml(b.name) + '</h3>' +
+                    '<p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">' + escapeHtml(b.subtitle) + '</p>' +
+                  '</div>' +
+                  '<span data-design-text-token="label-md" class="px-gutter-sm py-1 rounded-full bg-brand-peach text-brand-navy font-label text-label-md tabular-nums shrink-0">' + score + '% hợp</span>' +
+                '</header>' +
+                '<img src="' + b.image + '" alt="' + escapeHtml(b.name) + '" loading="lazy" class="w-full h-48 object-cover rounded-lg">' +
+                '<p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">' + escapeHtml(b.summary) + '</p>' +
+                '<div class="flex flex-wrap items-center gap-gutter-xs">' + traitPills + '</div>' +
+                heatNote +
+                '<div class="flex items-center justify-between text-body-sm text-light-on-surface-variant pt-gutter-xs border-t border-light-outline-variant">' +
+                  '<span data-design-text-token="body-sm">Kinh phí: <strong class="text-brand-navy">' + escapeHtml(b.budgetLabel) + '</strong></span>' +
+                  '<span data-design-text-token="body-sm">Vùng: <strong class="text-brand-navy">' + escapeHtml(regionsText) + '</strong></span>' +
+                '</div>' +
+              '</div>' +
+              '<footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">' +
+                '<button type="button" data-select-breed="' + b.id + '" class="flex-1 px-gutter-md py-2.5 rounded-full ' + selectBtnClass + ' font-label text-label-md transition-colors duration-state-change ease-state-change">' +
+                  '<span data-design-text-token="label-md">' + selectBtnText + '</span>' +
+                '</button>' +
+                '<button type="button" data-ask-breed="' + escapeHtml(b.name) + '" class="px-gutter-md py-2.5 rounded-full bg-light-surface-container-low text-brand-navy border border-light-outline-variant font-label text-label-md hover:bg-brand-peach transition-colors duration-state-change ease-state-change">' +
+                  '<span data-design-text-token="label-md">Hỏi tư vấn</span>' +
+                '</button>' +
+              '</footer>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-select-breed]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-select-breed');
+            state.selectedBreedId = state.selectedBreedId === id ? null : id;
+            const banner = document.getElementById('selected-breed-banner');
+            const bannerText = document.getElementById('selected-breed-text');
+            if (state.selectedBreedId) {
+              const found = breeds.find(function (x) { return x.id === state.selectedBreedId; });
+              bannerText.textContent = 'Đã chọn: ' + found.name;
+              banner.hidden = false;
+            } else {
+              banner.hidden = true;
+            }
+            renderBreeds();
+          });
+        });
+
+        grid.querySelectorAll('[data-ask-breed]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const breedName = btn.getAttribute('data-ask-breed');
+            switchView('chat');
+            sendChatMessage('Mình đang quan tâm giống ' + breedName + ', bạn tư vấn cách chăm sóc và chi phí nuôi giúp mình nhé?');
+          });
+        });
+      }
+
+      const pickerDisplayLabels = {
+        region: {
+          all: 'Tất cả vùng miền',
+          bac: 'Miền Bắc (4 mùa, có mùa lạnh)',
+          trung: 'Miền Trung (nắng ấm, gió biển)',
+          nam: 'Miền Nam (nhiệt đới ấm quanh năm)'
+        },
+        budget: {
+          all: 'Mọi mức kinh phí',
+          low: 'Dưới 5 triệu VNĐ',
+          mid: '5 - 10 triệu VNĐ',
+          high: '10 - 20 triệu VNĐ',
+          premium: 'Trên 20 triệu VNĐ'
+        },
+        space: {
+          all: 'Tất cả không gian',
+          apartment: 'Chung cư nhỏ (< 50m²)',
+          townhouse: 'Nhà phố vừa',
+          garden: 'Nhà có sân vườn rộng'
+        }
+      };
+
+      function closeAllPickers(exceptKey) {
+        ['region', 'budget', 'space'].forEach(function (k) {
+          if (k === exceptKey) return;
+          const panel = document.getElementById('picker-panel-' + k);
+          const trigger = document.getElementById('picker-trigger-' + k);
+          if (panel) panel.hidden = true;
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      function syncPickerUI(key, val) {
+        const hiddenInput = document.getElementById('filter-' + key);
+        const labelEl = document.getElementById('picker-label-' + key);
+        if (hiddenInput) hiddenInput.value = val;
+        if (labelEl && pickerDisplayLabels[key]) {
+          labelEl.textContent = pickerDisplayLabels[key][val] || val;
+        }
+        document.querySelectorAll('[data-picker-key="' + key + '"]').forEach(function (opt) {
+          const isMatch = opt.getAttribute('data-picker-value') === val;
+          const checkIcon = opt.querySelector('.picker-check');
+          if (isMatch) {
+            opt.classList.add('border-brand-amber', 'bg-brand-peach');
+            opt.classList.remove('border-transparent');
+            if (checkIcon) checkIcon.classList.remove('hidden');
+          } else {
+            opt.classList.remove('border-brand-amber', 'bg-brand-peach');
+            opt.classList.add('border-transparent');
+            if (checkIcon) checkIcon.classList.add('hidden');
+          }
+        });
+      }
+
+      ['region', 'budget', 'space'].forEach(function (key) {
+        const trigger = document.getElementById('picker-trigger-' + key);
+        const panel = document.getElementById('picker-panel-' + key);
+        if (trigger && panel) {
+          trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const willOpen = panel.hidden;
+            closeAllPickers(willOpen ? key : null);
+            panel.hidden = !willOpen;
+            trigger.setAttribute('aria-expanded', String(willOpen));
+          });
+        }
+      });
+
+      document.querySelectorAll('.picker-opt').forEach(function (opt) {
+        opt.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const key = opt.getAttribute('data-picker-key');
+          const val = opt.getAttribute('data-picker-value');
+          state[key] = val;
+          state.currentPage = 1;
+          syncPickerUI(key, val);
+          closeAllPickers();
+          renderBreeds();
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('[data-picker-root]')) {
+          closeAllPickers();
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeAllPickers();
+          setMenuOpen(false);
+        }
+      });
+
+      document.getElementById('filter-search').addEventListener('input', function (e) {
+        state.search = e.target.value;
+        state.currentPage = 1;
+        renderBreeds();
+      });
+
+      document.querySelectorAll('.trait-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const trait = chip.getAttribute('data-trait');
+          const active = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', String(!active));
+          if (!active) {
+            state.traits.add(trait);
+            chip.classList.remove('bg-light-surface-container-low', 'text-light-on-surface', 'border-light-outline-variant');
+            chip.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          } else {
+            state.traits.delete(trait);
+            chip.classList.add('bg-light-surface-container-low', 'text-light-on-surface', 'border-light-outline-variant');
+            chip.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          }
+          state.currentPage = 1;
+          renderBreeds();
+        });
+      });
+
+      function resetAllFilters() {
+        state.region = 'all';
+        state.budget = 'all';
+        state.space = 'all';
+        state.search = '';
+        state.currentPage = 1;
+        state.traits.clear();
+        syncPickerUI('region', 'all');
+        syncPickerUI('budget', 'all');
+        syncPickerUI('space', 'all');
+        closeAllPickers();
+        document.getElementById('filter-search').value = '';
+        document.querySelectorAll('.trait-chip').forEach(function (chip) {
+          chip.setAttribute('aria-pressed', 'false');
+          chip.classList.add('bg-light-surface-container-low', 'text-light-on-surface', 'border-light-outline-variant');
+          chip.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        });
+        renderBreeds();
+      }
+
+      document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+
+      function renderProfileSummary() {
+        const container = document.getElementById('chat-profile-summary');
+        const traitsText = state.traits.size > 0
+          ? Array.from(state.traits).map(function (t) { return traitLabels[t]; }).join(', ')
+          : 'Chưa chọn tiêu chí riêng';
+        const selectedText = state.selectedBreedId
+          ? breeds.find(function (b) { return b.id === state.selectedBreedId; }).name
+          : 'Chưa chọn giống cụ thể';
+        container.innerHTML =
+          '<div><strong>Vùng miền:</strong> ' + escapeHtml(regionLabels[state.region]) + '</div>' +
+          '<div><strong>Kinh phí:</strong> ' + escapeHtml(budgetLabels[state.budget]) + '</div>' +
+          '<div><strong>Không gian:</strong> ' + escapeHtml(spaceLabels[state.space]) + '</div>' +
+          '<div><strong>Tiêu chí:</strong> ' + escapeHtml(traitsText) + '</div>' +
+          '<div><strong>Giống đang chọn:</strong> ' + escapeHtml(selectedText) + '</div>';
+      }
+
+      function generateAdvisorReply(text) {
+        const lower = text.toLowerCase();
+        const breedAliases = {
+          poodle: ['poodle', 'toy poodle'],
+          corgi: ['corgi', 'pembroke'],
+          pug: ['pug', 'mặt xệ'],
+          shiba: ['shiba', 'shiba inu'],
+          golden: ['golden', 'retriever'],
+          chihuahua: ['chihuahua'],
+          bichon: ['bichon', 'frise'],
+          french_bulldog: ['french bulldog', 'bò pháp', 'bull pháp'],
+          husky: ['husky', 'siberian'],
+          beagle: ['beagle'],
+          pomeranian: ['pomeranian', 'phốc sóc', 'phoc soc'],
+          dachshund: ['dachshund', 'lạp xưởng', 'lap xuong'],
+          labrador: ['labrador'],
+          chowchow: ['chow chow', 'chowchow'],
+          cavalier: ['cavalier', 'king charles'],
+          samoyed: ['samoyed'],
+          yorkshire: ['yorkshire', 'yorkie'],
+          maltese: ['maltese'],
+          border_collie: ['border collie', 'collie'],
+          german_shepherd: ['german shepherd', 'béc-giê', 'bec gie', 'béc giê'],
+          alaskan: ['alaskan', 'malamute', 'alaska'],
+          cane_corso: ['cane corso', 'corso'],
+          english_bulldog: ['english bulldog', 'bulldog anh'],
+          doberman: ['doberman', 'pinscher']
+        };
+
+        const matchedBreed = breeds.find(function (b) {
+          if (lower.includes(b.name.toLowerCase())) return true;
+          const aliases = breedAliases[b.id] || [];
+          return aliases.some(function (a) { return lower.includes(a); });
+        });
+
+        if (matchedBreed) {
+          const spaceMap = { apartment: 'chung cư nhỏ', townhouse: 'nhà phố vừa', garden: 'nhà có sân vườn' };
+          const spacesText = matchedBreed.spaces.map(function (s) { return spaceMap[s] || s; }).join(', ');
+          const traitsText = matchedBreed.traits.map(function (t) { return traitLabels[t] || t; }).join(', ');
+          const heatNote = matchedBreed.heatWarning ? ' Lưu ý khí hậu: ' + matchedBreed.heatWarning + '.' : '';
+          return matchedBreed.name + ' (' + matchedBreed.subtitle + ') có mức kinh phí đón bé khoảng ' + matchedBreed.budgetLabel + ', phù hợp không gian: ' + spacesText + '. Điểm nổi bật: ' + traitsText + '. ' + matchedBreed.summary + heatNote;
+        }
+
+        if (lower.includes('tiêm') || lower.includes('tẩy giun')) {
+          return 'Bé cún con cần tẩy giun định kỳ lúc 2, 4, 6, 8 tuần tuổi, sau đó tiêm mũi 5 hoặc 7 bệnh lúc 6-8 tuần và nhắc lại sau mỗi 3-4 tuần (đủ 3 mũi), kèm mũi dại lúc 12 tuần tuổi.';
+        }
+        if (lower.includes('20 triệu') || lower.includes('trên 20') || lower.includes('cao cấp') || lower.includes('độc đáo') || lower.includes('ấn tượng')) {
+          const premiumList = breeds.filter(function (b) {
+            return matchesBudget(b, 'premium') || b.traits.includes('unique');
+          }).slice(0, 5).map(function (b) { return b.name + ' (' + b.budgetLabel + ')'; }).join(', ');
+          return 'Ở phân khúc trên 20 triệu hoặc các giống độc đáo, ấn tượng, bạn có thể tham khảo: ' + premiumList + '. Bạn nhấn vào từng thẻ giống để xem lưu ý không gian và khí hậu chi tiết nhé.';
+        }
+        if (lower.includes('bảo vệ') || lower.includes('trông nhà')) {
+          const guardList = breeds.filter(function (b) {
+            return b.traits.includes('guard') || b.id === 'german_shepherd';
+          }).map(function (b) { return b.name + ' (' + b.budgetLabel + ')'; }).join(', ');
+          return 'Nhóm giống chó quốc tế có bản năng trông nhà, bảo vệ tốt gồm: ' + guardList + '. Các bé này cần không gian rộng và huấn luyện xã hội hóa bài bản từ nhỏ.';
+        }
+        if (lower.includes('rụng lông') || lower.includes('chung cư')) {
+          const aptList = breeds.filter(function (b) {
+            return b.spaces.includes('apartment') && b.traits.includes('low-shed');
+          }).slice(0, 5).map(function (b) { return b.name; }).join(', ');
+          return 'Với không gian chung cư và tiêu chí ít rụng lông, các giống quốc tế phù hợp nhất gồm: ' + aptList + '. Trong đó Toy Poodle là lựa chọn số 1 vì lông xoăn không rụng theo mùa và gần như không có mùi hôi.';
+        }
+        if (lower.includes('trẻ em') || lower.includes('gia đình')) {
+          const familyList = breeds.filter(function (b) {
+            return b.traits.includes('kid-friendly');
+          }).slice(0, 5).map(function (b) { return b.name; }).join(', ');
+          return 'Nếu nhà có trẻ nhỏ, bạn nên ưu tiên các giống hiền lành, thân thiện như: ' + familyList + '.';
+        }
+        if (lower.includes('nóng') || lower.includes('miền nam')) {
+          const heatList = breeds.filter(function (b) {
+            return b.traits.includes('heat-tolerant');
+          }).slice(0, 5).map(function (b) { return b.name; }).join(', ');
+          return 'Ở khí hậu nắng nóng, bạn nên cho cún uống đủ nước mát, tránh dắt đi dạo lúc 11h-15h, giữ chỗ nằm thoáng gió và cân nhắc các giống quốc tế chịu nhiệt tốt như: ' + heatList + '.';
+        }
+
+        const matchedNow = breeds.filter(function (b) {
+          if (state.region !== 'all' && !breedMatchesRegion(b, state.region)) return false;
+          if (state.budget !== 'all' && !matchesBudget(b, state.budget)) return false;
+          if (state.space !== 'all' && !b.spaces.includes(state.space)) return false;
+          return true;
+        }).slice(0, 4).map(function (b) { return b.name; }).join(', ');
+        const suggestionText = matchedNow ? ' Một số giống đang khớp hồ sơ của bạn: ' + matchedNow + '.' : '';
+        return 'Cảm ơn câu hỏi của bạn! Dựa trên hồ sơ hiện tại (' + regionLabels[state.region] + ', ' + budgetLabels[state.budget] + ', ' + spaceLabels[state.space] + '), bạn nên ưu tiên các giống dễ thích nghi, lên lịch tiêm phòng đầy đủ và chuẩn bị ngân sách dự phòng y tế khoảng 1 - 2 triệu/tháng.' + suggestionText;
+      }
+
+      const API_BASE = (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '8000'))
+        ? 'http://127.0.0.1:8000'
+        : '';
+      const chatHistory = [];
+      let isSendingChat = false;
+
+      async function checkBackendHealth() {
+        const statusEl = document.getElementById('chat-backend-status');
+        if (!statusEl) return;
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(function () { controller.abort(); }, 2500);
+          const resp = await fetch(API_BASE + '/api/health', { signal: controller.signal });
+          clearTimeout(timer);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          statusEl.className = 'text-body-sm text-success font-label';
+          statusEl.textContent = 'AI Backend sẵn sàng (' + data.provider + ' • ' + data.model + ')';
+        } catch (_err) {
+          statusEl.className = 'text-body-sm text-light-on-surface-variant font-label';
+          statusEl.textContent = 'Chế độ tư vấn offline (chưa bật Python Backend)';
+        }
+      }
+
+      function buildCurrentProfilePayload() {
+        const selectedObj = state.selectedBreedId
+          ? breeds.find(function (b) { return b.id === state.selectedBreedId; })
+          : null;
+        return {
+          region: state.region,
+          budget: state.budget,
+          space: state.space,
+          traits: Array.from(state.traits),
+          selectedBreed: selectedObj ? selectedObj.name : null
+        };
+      }
+
+      function appendMessage(sender, text, metaLabel) {
+        const list = document.getElementById('chat-messages');
+        const wrapper = document.createElement('div');
+        wrapper.className = sender === 'user'
+          ? 'flex items-start justify-end gap-gutter-sm dh-animate-enter'
+          : 'flex items-start gap-gutter-sm max-w-2xl dh-animate-enter';
+
+        if (sender === 'user') {
+          wrapper.innerHTML =
+            '<div class="bg-light-primary text-light-on-primary rounded-xl rounded-tr-sm p-gutter-md max-w-xl">' +
+              '<p data-design-text-token="body-md" class="text-body-md whitespace-pre-line">' + escapeHtml(text) + '</p>' +
+            '</div>';
+        } else {
+          const badgeHtml = metaLabel
+            ? '<span class="text-label-sm font-label text-light-on-surface-variant">• ' + escapeHtml(metaLabel) + '</span>'
+            : '';
+          wrapper.innerHTML =
+            '<div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">' +
+              '<span class="material-symbols-outlined text-body-lg" aria-hidden="true">pets</span>' +
+            '</div>' +
+            '<div class="bg-light-surface-container-low rounded-xl rounded-tl-sm p-gutter-md flex flex-col gap-gutter-xs">' +
+              '<div class="flex flex-wrap items-center gap-gutter-xs">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm text-brand-navy">Chuyên gia DogHub</span>' +
+                badgeHtml +
+              '</div>' +
+              '<p data-design-text-token="body-md" class="text-body-md text-light-on-surface whitespace-pre-line">' + escapeHtml(text) + '</p>' +
+            '</div>';
+        }
+        list.appendChild(wrapper);
+        list.scrollTop = list.scrollHeight;
+        return wrapper;
+      }
+
+      function appendTypingIndicator() {
+        const list = document.getElementById('chat-messages');
+        const indicator = document.createElement('div');
+        indicator.id = 'chat-typing-indicator';
+        indicator.className = 'flex items-start gap-gutter-sm max-w-2xl dh-animate-enter';
+        indicator.innerHTML =
+          '<div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">' +
+            '<span class="material-symbols-outlined text-body-lg" aria-hidden="true">pets</span>' +
+          '</div>' +
+          '<div class="bg-light-surface-container-low rounded-xl rounded-tl-sm p-gutter-md text-body-md text-light-on-surface-variant">' +
+            'Đang phân tích câu hỏi &amp; hồ sơ của bạn...' +
+          '</div>';
+        list.appendChild(indicator);
+        list.scrollTop = list.scrollHeight;
+        return indicator;
+      }
+
+      async function sendChatMessage(text) {
+        const trimmed = text.trim();
+        if (!trimmed || isSendingChat) return;
+        isSendingChat = true;
+        appendMessage('user', trimmed);
+        const typingEl = appendTypingIndicator();
+        const statusEl = document.getElementById('chat-backend-status');
+
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(function () { controller.abort(); }, 45000);
+          const resp = await fetch(API_BASE + '/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: trimmed,
+              history: chatHistory.slice(-10),
+              profile: buildCurrentProfilePayload()
+            }),
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          typingEl.remove();
+          const meta = data.fallbackUsed ? 'Tư vấn cục bộ' : (data.provider + ' • ' + data.model);
+          appendMessage('bot', data.reply, meta);
+          chatHistory.push({ role: 'user', content: trimmed });
+          chatHistory.push({ role: 'assistant', content: data.reply });
+          if (statusEl) {
+            statusEl.className = 'text-body-sm text-success font-label';
+            statusEl.textContent = 'AI Backend sẵn sàng (' + data.provider + ' • ' + data.model + ')';
+          }
+        } catch (_err) {
+          typingEl.remove();
+          const reply = generateAdvisorReply(trimmed);
+          appendMessage('bot', reply, 'Offline fallback');
+          chatHistory.push({ role: 'user', content: trimmed });
+          chatHistory.push({ role: 'assistant', content: reply });
+          if (statusEl) {
+            statusEl.className = 'text-body-sm text-light-on-surface-variant font-label';
+            statusEl.textContent = 'Chế độ tư vấn offline (chưa bật Python Backend)';
+          }
+        } finally {
+          isSendingChat = false;
+        }
+      }
+
+      document.getElementById('clear-chat-btn').addEventListener('click', function () {
+        chatHistory.length = 0;
+        const list = document.getElementById('chat-messages');
+        list.innerHTML = '';
+        appendMessage(
+          'bot',
+          'Xin chào! Mình là trợ lý tư vấn của DogHub. Bạn đang phân vân chọn giống chó theo không gian sống, kinh phí hay cần hướng dẫn chăm sóc, dinh dưỡng và tiêm phòng cho bé cún? Hãy nhắn cho mình nhé!'
+        );
+      });
+
+      document.getElementById('chat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('chat-input');
+        sendChatMessage(input.value);
+        input.value = '';
+      });
+
+      document.querySelectorAll('.quick-q-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sendChatMessage(btn.getAttribute('data-quick-q'));
+        });
+      });
+
+      // Handle initial route hash/query (e.g., from ket-qua.html)
+      renderBreeds();
+      renderProfileSummary();
+      checkBackendHealth();
+
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash;
+      const breedParam = params.get('breed');
+      if (hash === '#chat' || breedParam) {
+        switchView('chat');
+        if (breedParam) {
+          sendChatMessage('Mình đang quan tâm giống ' + breedParam + ', bạn tư vấn cách chăm sóc và chi phí nuôi giúp mình nhé?');
+        }
+      } else if (hash === '#quiz') {
+        switchView('quiz');
+      }
+    })();
+  </script>
+</body>
+</html>
